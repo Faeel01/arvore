@@ -12,8 +12,6 @@ typedef struct no {
     struct no *direita;
 } No;
 
-
-// Criar um novo no
 No *criarNo(Registro *valor) {
     No *novoNo = (No*)malloc(sizeof(No));
 
@@ -29,16 +27,11 @@ No *criarNo(Registro *valor) {
     return novoNo;
 }
 
-
-// Inserir um no
-No *inserir(No *raiz, Registro *valor) {
-
-    // Caso base: posicao encontrada
+No *inserir(No *raiz, Registro *valor){
     if (raiz == NULL) {
         return criarNo(valor);
     }
 
-    // Escolher direcao baseada no ID
     if (valor->id < raiz->dado.id) {
         raiz->esquerda = inserir(raiz->esquerda, valor);
 
@@ -49,15 +42,13 @@ No *inserir(No *raiz, Registro *valor) {
     return raiz;
 }
 
-
-// Buscar um no
 No *buscar(No *raiz, int valor) {
     if (raiz == NULL) {
         return NULL;
     }
 
     if (raiz->dado.id == valor) {
-        return raiz;
+            return raiz;
     }
 
     if (valor < raiz->dado.id) {
@@ -67,8 +58,6 @@ No *buscar(No *raiz, int valor) {
     }
 }
 
-
-// Percurso em ordem
 void percursoEmOrdem(No *raiz) {
     if (raiz != NULL) {
         percursoEmOrdem(raiz->esquerda);
@@ -80,8 +69,6 @@ void percursoEmOrdem(No *raiz) {
     }
 }
 
-
-// Percurso em pre-ordem
 void percursoPreOrdem(No *raiz) {
     if (raiz != NULL) {
         printf("ID: %d | Nome: %s\n",
@@ -92,8 +79,6 @@ void percursoPreOrdem(No *raiz) {
     }
 }
 
-
-// Percurso em pos-ordem
 void percursoPosOrdem(No *raiz) {
     if (raiz != NULL) {
         percursoPosOrdem(raiz->esquerda);
@@ -104,8 +89,6 @@ void percursoPosOrdem(No *raiz) {
     }
 }
 
-
-// Encontrar o menor no
 No *encontrarMinimo(No *raiz) {
     while (raiz->esquerda != NULL) {
         raiz = raiz->esquerda;
@@ -114,8 +97,6 @@ No *encontrarMinimo(No *raiz) {
     return raiz;
 }
 
-
-// Remover um no
 No *remover(No *raiz, int valor) {
     if (raiz == NULL) return raiz;
 
@@ -127,7 +108,6 @@ No *remover(No *raiz, int valor) {
 
     } else {
 
-        // Caso 1: No folha
         if (raiz->esquerda == NULL &&
             raiz->direita == NULL) {
 
@@ -135,7 +115,6 @@ No *remover(No *raiz, int valor) {
             return NULL;
         }
 
-        // Caso 2: Um filho
         else if (raiz->esquerda == NULL) {
             No *temp = raiz->direita;
             free(raiz);
@@ -147,7 +126,6 @@ No *remover(No *raiz, int valor) {
             return temp;
         }
 
-        // Caso 3: Dois filhos
         else {
             No *sucessor = encontrarMinimo(raiz->direita);
 
@@ -161,8 +139,6 @@ No *remover(No *raiz, int valor) {
     return raiz;
 }
 
-
-// Calcular altura da arvore
 int altura(No *raiz) {
     if (raiz == NULL) return -1;
 
@@ -172,8 +148,6 @@ int altura(No *raiz) {
     return 1 + (altEsq > altDir ? altEsq : altDir);
 }
 
-
-// Contar nos
 int contarNos(No *raiz) {
     if (raiz == NULL) return 0;
 
@@ -181,8 +155,6 @@ int contarNos(No *raiz) {
              + contarNos(raiz->direita);
 }
 
-
-// Liberar memoria
 void liberarArvore(No *raiz) {
     if (raiz != NULL) {
         liberarArvore(raiz->esquerda);
@@ -191,8 +163,6 @@ void liberarArvore(No *raiz) {
     }
 }
 
-
-// Limpar entrada
 void limparEntrada(void) {
     int c;
 
@@ -200,10 +170,8 @@ void limparEntrada(void) {
     }
 }
 
-
-// Exibir menu
 void menu(void) {
-    printf("\n========== MENU ==========\n");
+    printf("\nMENU\n");
     printf("1 - Inserir no\n");
     printf("2 - Buscar no\n");
     printf("3 - Remover no\n");
@@ -213,12 +181,9 @@ void menu(void) {
     printf("7 - Altura da arvore\n");
     printf("8 - Contar nos\n");
     printf("0 - Sair\n");
-    printf("==========================\n");
     printf("Escolha uma opcao: ");
 }
 
-
-// Funcao principal
 int main(void) {
     No *raiz = NULL;
     No *resultado;
@@ -233,7 +198,6 @@ int main(void) {
         menu();
 
         leitura = scanf("%d", &opcao);
-
         if (leitura == EOF) break;
 
         if (leitura != 1) {
@@ -279,7 +243,6 @@ int main(void) {
 
                 break;
 
-
             case 2:
                 printf("Digite o ID para buscar: ");
 
@@ -304,7 +267,6 @@ int main(void) {
 
                 break;
 
-
             case 3:
                 printf("Digite o ID para remover: ");
 
@@ -326,44 +288,34 @@ int main(void) {
 
                 break;
 
-
             case 4:
                 printf("\nPercurso em ordem:\n");
                 percursoEmOrdem(raiz);
                 break;
 
-
             case 5:
                 printf("\nPercurso pre-ordem:\n");
                 percursoPreOrdem(raiz);
-                break;
-
 
             case 6:
                 printf("\nPercurso pos-ordem:\n");
                 percursoPosOrdem(raiz);
                 break;
 
-
             case 7:
                 printf("Altura: %d\n", altura(raiz));
                 break;
-
 
             case 8:
                 printf("Total de nos: %d\n", contarNos(raiz));
                 break;
 
-
             case 0:
-                printf("Encerrando programa...\n");
                 break;
-
 
             default:
                 printf("Opcao invalida!\n");
         }
-
     } while (opcao != 0);
 
     liberarArvore(raiz);
