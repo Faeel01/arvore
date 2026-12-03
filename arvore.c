@@ -61,19 +61,14 @@ No *buscar(No *raiz, int valor) {
 void percursoEmOrdem(No *raiz) {
     if (raiz != NULL) {
         percursoEmOrdem(raiz->esquerda);
-
-        printf("ID: %d | Nome: %s\n",
-               raiz->dado.id, raiz->dado.nome);
-
+        printf("ID: %d | Nome: %s\n",raiz->dado.id, raiz->dado.nome);
         percursoEmOrdem(raiz->direita);
     }
 }
 
 void percursoPreOrdem(No *raiz) {
     if (raiz != NULL) {
-        printf("ID: %d | Nome: %s\n",
-               raiz->dado.id, raiz->dado.nome);
-
+        printf("ID: %d | Nome: %s\n",raiz->dado.id, raiz->dado.nome);
         percursoPreOrdem(raiz->esquerda);
         percursoPreOrdem(raiz->direita);
     }
@@ -83,9 +78,7 @@ void percursoPosOrdem(No *raiz) {
     if (raiz != NULL) {
         percursoPosOrdem(raiz->esquerda);
         percursoPosOrdem(raiz->direita);
-
-        printf("ID: %d | Nome: %s\n",
-               raiz->dado.id, raiz->dado.nome);
+        printf("ID: %d | Nome: %s\n",raiz->dado.id, raiz->dado.nome);
     }
 }
 
